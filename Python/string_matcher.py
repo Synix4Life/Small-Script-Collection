@@ -1,10 +1,23 @@
 def string_match(text: str, matching: str) -> bool:
     """
     Method that looks if 'matching' string is a substring of 'text'
-    :param text Main string
-    :param matching String to seek for a match
-    :return Is 'matching' a substring of 'text'
-    :raises ValueError If 'matching' is longer than 'text'
+    
+    Parameters
+    ----------
+    text : str
+        Main string
+    matching : str
+        String to seek if it is in text
+
+    Return
+    ------
+    bool :
+        Is 'matching' a substring of 'text'
+    
+    Raises
+    ------
+    ValueError :
+        If 'matching' is longer than 'text'
     """
     if len(text) < len(matching):
         raise ValueError("Matching shall be shorter or equal in length to text")

@@ -8,7 +8,9 @@
 #include <vector>
 
 /**
- * @brief Constructor
+ * Constructor 
+ * @param height Height of the matrix
+ * @param width Width of the matrix
  */
 Matrix::Matrix(int height, int width){
     this->width = width;
@@ -17,7 +19,7 @@ Matrix::Matrix(int height, int width){
 }
 
 /**
- * @brief Set all values to zero
+ * Set all matrix cells to int<0>
  */
 void Matrix::all_zero(){
     for(int i=0; i<height; i++){
@@ -28,19 +30,28 @@ void Matrix::all_zero(){
 }
 
 /**
- * @brief Get an element
+ * Return a cell
+ * @param rowPos Row index
+ * @param colPos Column index
+ * @return The value at the indexed position
  */
 int Matrix::get(int rowPos, int colPos){
     return matrix[rowPos][colPos];
 }
 
 /**
- * @brief Set an element
+ * Set a cell value
+ * @param rowPos Row index
+ * @param colPos Column index
+ * @param value Value to set
  */
 void Matrix::set(int rowPos, int colPos, int value){
     matrix[rowPos][colPos] = value;
 }
 
+/**
+ * Print the matrix
+ */
 void Matrix::printMatrix(){
     printf("\n");
     for(int i=0; i<height; i++){
@@ -109,9 +120,9 @@ Matrix Matrix::operator-(Matrix second){
 }
 
 /**
- * @brief Fill random
- * 
- * Fill the Matrix with random values in a given closed intervall [lowertBound upperBound]
+ * Fill the Matrix with random values in a given closed interval [lowerBound upperBound]
+ * @param lowerBound Lower bound
+ * @param upperBound Upper bound
  */
 void Matrix::setRandom(int lowerBound, int upperBound) {
     srand(time(0));

@@ -8,13 +8,12 @@ display_help(){
 	echo
 	echo "Options: "
 	echo "	-h/ --help	Shows this message"
-	echo "	-rmd		Removes the directories after copying the files"
+	echo "	-r/ --remove	Removes the directories after copying the files"
 	echo
-	echo "DEST_DIR is required!"
-	echo "It can exist, but doesn't have to."
+	echo "DEST_DIR can exist, but doesn't have to."
 	echo
 	echo "SOURCE_DIR is an option."
-	echo "You can give as multiple and the program will copy their content to the DEST_DIR"
+	echo "You can give multiple source directories"
 	echo
 	exit 0
 }
@@ -30,11 +29,11 @@ fi
 rmd=0
 
 while [[ "$1" == -* ]]; do
-	case "$1" in 
+	case "$1" in
 		-h | --help)
 			display_help
 			;;
-		-rmd)
+		-r | --remove)
 			rmd=1
 			;;
 		*)
@@ -69,8 +68,9 @@ while [[ $# -gt 0 ]]; do
 		fi
 	else
   		echo -e "\n\033[1;31m[  WARNING  ]\033[0m \033[1;33mSource directory $1 does not exist.\033[0m"
-  		exit 1
 	fi
 	shift
-    file_count=0
+	file_count=0
 done
+
+notify-send "Joining directories finished" "Joining successfull"

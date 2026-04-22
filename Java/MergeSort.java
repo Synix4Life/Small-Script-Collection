@@ -1,7 +1,13 @@
 import java.util.Arrays;
 
 public class MergeSort{
-    public static int[] sort(int[] A, int[] B){
+    /**
+     * Method to merge two inself sorted arrays
+     * @param A Array number one
+     * @param B Array number two
+     * @return The sorted, merge array of both
+     */
+    private static int[] sort(int[] A, int[] B){
         var res = new int[A.length + B.length];
         int aP = 0; int bP = 0; int resP = 0;
         while(aP < A.length && bP < B.length){
@@ -19,6 +25,12 @@ public class MergeSort{
         else{ System.arraycopy(B, bP, res, resP, B.length - bP); }
         return res;
     }
+
+    /**
+     * Divide and conquer!
+     * @param input The array to sort
+     * @return The sorted array
+     */
     public static int[] mergeSort(int[] input){
         if(input.length > 1){
             var A = mergeSort(Arrays.copyOfRange(input, 0, (int)Math.floor(input.length/2)));

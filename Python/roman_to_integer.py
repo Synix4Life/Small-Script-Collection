@@ -12,6 +12,19 @@ VALUES : dict = {
 
 
 def solve(roman: str) -> int:
+    """
+    Method to convert a roman numeral string to an integer
+    
+    Parameters
+    ----------
+    roman : str
+        The roman numeral string
+
+    Return
+    ------
+    int :
+        The value of the roman numeral string as integer
+    """
     result : int = 0
     prev : int = INT_MAX
     for c in roman:
@@ -23,8 +36,3 @@ def solve(roman: str) -> int:
             result = result + curr - prev
             prev = INT_MAX
     return result
-
-print(solve("XVI")) # 15
-print(solve("XXXIII")) # 33
-print(solve("LXIV")) # 64
-print(solve("XLIX")) # 49
